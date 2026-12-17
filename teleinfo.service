@@ -1,20 +1,25 @@
 [Unit]
-Description=Teleinformation compteur Linky
-After=network-online.target
- 
+Description=Teleinformation compteur Linky (Mode Standard HA)
+Wants=network-online.target
+After=network.target network-online.target
+
 [Service]
 Type=simple
- 
-User=root
-Group=root
+User=rasp
+Group=rasp
+SupplementaryGroups=dialout
 UMask=007
- 
-ExecStart=/usr/bin/python3 /opt/teleinfo-linky-with-raspberry/teleinfo_standard.py
- 
-Restart=on-failure
- 
-# Configures the time to wait before service is stopped forcefully.
-TimeoutStopSec=30
- 
+WorkingDirectory=/home/rasp/teleinfo
+ExecStart=/home/rasp/teleinfo/venv/bin/python -u /home/rasp/teleinfo/teleinfo_standard.py
+
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=true
+MemoryMax=128M
+
+StandardOutput=journal
+StandardError=journal
+
 [Install]
 WantedBy=multi-user.target

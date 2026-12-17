@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-source /root/teleinfo-linky-with-raspberry/venv/bin/activate
-python /root/teleinfo-linky-with-raspberry/teleinfo_standard.py
-
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "${SCRIPT_DIR}/venv/bin/python" -u "${SCRIPT_DIR}/teleinfo_standard.py"
